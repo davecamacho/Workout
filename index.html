@@ -84,11 +84,11 @@
 <script>
 /* ================= datos ================= */
 /* ===== PROGRAMA 2 · semanas 1-12 · prioridad handstand libre ===== */
-const BLOQUE = "Programa 2 · handstand libre";
+const BLOQUE = "Programa 2 · semanas 7-12";
 const META = {
   hs_libre:"PRIORIDAD · pared 2 x 30 s → heel pulls 3 x 5 → 15-20 kick-ups (cronometra el mejor)",
   vsit:"Compresión 3 x 10 + V-sit intentos 4 x max (arranca de cero)",
-  tuck:"Tuck planche 4 x max + intentos de advanced tuck · a los 25 s cambiamos",
+  adv_tuck:"ADVANCED TUCK 4 x max (rodillas lejos del pecho) + tuck 2 x 15 s de calentamiento",
   fl_straddle:"Straddle 4 x max + negativos 3 x 8 s"
 };
 
@@ -106,11 +106,13 @@ const SKILLS = {
     "Del L-sit sube las piernas sin que la cadera retroceda",
     "Hombros deprimidos y MUY adelante — ahí está el truco",
     "3-5 s al principio es normal viniendo de 39 s de L-sit"]},
-  tuck:{label:"Tuck planche", hint:"Segundo plano", cues:[
+  adv_tuck:{label:"Advanced tuck planche", hint:"Nuevo — arranca de cero", cues:[
+    "Rodillas LEJOS del pecho — ahí está la diferencia con el tuck normal",
     "Codos bloqueados — si se doblan, no cuenta",
     "Escápulas protraídas: saca joroba",
-    "Cadera arriba, no colgando entre los brazos",
-    "Mete 2-3 intentos de advanced tuck al final (rodillas lejos del pecho)"]},
+    "Cadera arriba, espalda redondeada",
+    "5-8 s al principio es normal viniendo de 25 de tuck"]},
+  tuck:{label:"Tuck planche", hint:"", archivado:"programa 2 · sem 1-6", cues:[]},
   fl_straddle:{label:"Front lever straddle", hint:"Segundo plano", cues:[
     "Primero del viernes, antes que nada",
     "Espalda plana — si se arquea, no cuenta",
@@ -131,7 +133,7 @@ const PREP = [
 ];
 
 const DAYS = {
-  1:{name:"Lunes",title:"Push pesado",place:"Casa",skills:["hs_libre","vsit","tuck"],ex:[
+  1:{name:"Lunes",title:"Push pesado",place:"Casa",skills:["hs_libre","vsit","adv_tuck"],ex:[
     "DB Bench Press 4 x 10 (pausa 1 s abajo)","Incline DB Press 4 x 8-10 (tempo 3-0-1)",
     "Dumbbell Chest Fly 3 x 12-15","Shoulder Press sentado 4 x 8","Lateral Raises 4 x 15",
     "Ab Wheel 4 x fallo técnico",
@@ -146,7 +148,7 @@ const DAYS = {
     "Bulgarian Split Squat 3 x 10 por pierna","Hip Thrust 1 pierna 3 x 10",
     "Calf Raises 1 pierna 3 x 15","Copenhagen Plank 3 x 25 s por lado ← oblicuos",
     "Plancha lateral con peso 2 x 30 s por lado"]},
-  4:{name:"Jueves",title:"Espalda + grosor",place:"Casa",skills:["hs_libre","vsit","tuck"],ex:[
+  4:{name:"Jueves",title:"Espalda + grosor",place:"Casa",skills:["hs_libre","vsit","adv_tuck"],ex:[
     "One-Arm DB Row 4 x 10","Chest Supported Row 4 x 12","Rear Delt Flyes 3 x 15",
     "DB Shrugs 3 x 15","Pseudo Planche Push Ups 3 x 8-10","Lateral Raises 3 x 15",
     "Hammer Curls 3 x 10","Hollow Hold 3 x 45 s",
@@ -154,10 +156,8 @@ const DAYS = {
   5:{name:"Viernes",title:"Front lever + Cindy",place:"Parque",skills:["fl_straddle","hs_libre"],cindy:true,ex:[
     "Front lever: STRADDLE 4 x max","Negativos desde inverted hang 3 x 8 s",
     "Muscle Ups 3 x 4-6","Cindy 20 min — 5 / 10 / 15"]},
-  6:{name:"Sábado",title:"Solo handstand",place:"Casa · 10 min",solo_hs:true,skills:["hs_libre"],ex:[
-    "Muñecas 60 s","Heel pulls 3 x 5","15-20 kick-ups libres"]},
-  0:{name:"Domingo",title:"Solo handstand",place:"Casa · 10 min",solo_hs:true,skills:["hs_libre"],ex:[
-    "Muñecas 60 s","Heel pulls 3 x 5","15-20 kick-ups libres"]}
+  6:{name:"Sábado",title:"Libre",place:"",skills:[],ex:[]},
+  0:{name:"Domingo",title:"Libre",place:"",skills:[],ex:[]}
 };
 
 const RULES = ["Skill primero, con todo fresco","Handstand cortado antes del cansancio","Brazos bloqueados en holds"];
@@ -490,8 +490,8 @@ function render(){
   }
 
   if(tab==="records"){
-    const COLOR={hs_libre:"var(--amber)",vsit:"var(--teal)",tuck:"#7FA8E0",fl_straddle:"#E5614A"};
-    const HEX={hs_libre:"#F0B429",vsit:"#4FC3B0",tuck:"#7FA8E0",fl_straddle:"#E5614A"};
+    const COLOR={hs_libre:"var(--amber)",vsit:"var(--teal)",adv_tuck:"#7FA8E0",fl_straddle:"#E5614A"};
+    const HEX={hs_libre:"#F0B429",vsit:"#4FC3B0",adv_tuck:"#7FA8E0",fl_straddle:"#E5614A"};
     h += `<div class="card"><div class="eyebrow">Récords · bloque actual</div>`;
     for(const sk of Object.keys(SKILLS)){
       if(SKILLS[sk].archivado) continue;
