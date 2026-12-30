@@ -89,6 +89,7 @@ const META = {
   hs_libre:"PRIORIDAD · pared 2 x 30 s → heel pulls 3 x 5 → 15-20 kick-ups (cronometra el mejor)",
   vsit:"Compresión 3 x 10 + V-sit intentos 4 x max (arranca de cero)",
   adv_tuck:"ADVANCED TUCK 4 x max (rodillas lejos del pecho) + tuck 2 x 15 s de calentamiento",
+  fl_full:"FULL 3 x max (fresco, antes que nada) — 4 s el 29 dic",
   fl_straddle:"Straddle 4 x max + negativos 3 x 8 s"
 };
 
@@ -113,8 +114,14 @@ const SKILLS = {
     "Cadera arriba, espalda redondeada",
     "5-8 s al principio es normal viniendo de 25 de tuck"]},
   tuck:{label:"Tuck planche", hint:"", archivado:"programa 2 · sem 1-6", cues:[]},
-  fl_straddle:{label:"Front lever straddle", hint:"Segundo plano", cues:[
-    "Primero del viernes, antes que nada",
+  fl_full:{label:"Front lever FULL", hint:"Conseguido el 29 dic · 4 s", cues:[
+    "Primero de todo, fresco — 3 intentos máximo",
+    "Piernas juntas y estiradas, punta de pie",
+    "Codos BLOQUEADOS — si se doblan, no cuenta",
+    "La cadera es la que se cae primero: si se hunde, corta la serie",
+    "No lo persigas cansado — estos segundos se ganan frescos"]},
+  fl_straddle:{label:"Front lever straddle", hint:"Aquí va el volumen", cues:[
+    "Después de los intentos de full",
     "Espalda plana — si se arquea, no cuenta",
     "Entre más abiertas las piernas, más fácil",
     "Negativos después del straddle"]},
@@ -138,8 +145,10 @@ const DAYS = {
     "Dumbbell Chest Fly 3 x 12-15","Shoulder Press sentado 4 x 8","Lateral Raises 4 x 15",
     "Ab Wheel 4 x fallo técnico",
     "Antebrazo: wrist curls 3 x 15 · reverse curls 3 x 12 · extensiones 2 x 15"]},
-  2:{name:"Martes",title:"Pull explosivo",place:"Parque",skills:["hs_libre","fl_straddle"],ex:[
-    "Muscle Ups 4 x 4-6 ← primero, fresco","Front Lever Pulls 4 x 5-6",
+  2:{name:"Martes",title:"Pull explosivo",place:"Casa · invierno",skills:["hs_libre","fl_full","fl_straddle"],ex:[
+    "MU negativo en L-sit 4 x 3 ← primero, fresco (súbete como puedas, baja LENTO)",
+    "MU transición con pies en el piso 4 x 5 (pies ayudan lo mínimo, rueda los hombros)",
+    "Front Lever Pulls 4 x 5-6",
     "Pull Ups lastradas 3 x 6-8","Dips con chaleco 4 x 8-12 (torso inclinado)",
     "Leg Raises colgado 4 x 12",
     "Windshield wipers colgado 3 x 8 por lado ← oblicuos"]},
@@ -153,9 +162,11 @@ const DAYS = {
     "DB Shrugs 3 x 15","Pseudo Planche Push Ups 3 x 8-10","Lateral Raises 3 x 15",
     "Hammer Curls 3 x 10","Hollow Hold 3 x 45 s",
     "Antebrazo: wrist curls 3 x 15 · reverse curls 3 x 12 · extensiones 2 x 15"]},
-  5:{name:"Viernes",title:"Front lever + Cindy",place:"Parque",skills:["fl_straddle","hs_libre"],cindy:true,ex:[
-    "Front lever: STRADDLE 4 x max","Negativos desde inverted hang 3 x 8 s",
-    "Muscle Ups 3 x 4-6","Cindy 20 min — 5 / 10 / 15"]},
+  5:{name:"Viernes",title:"Front lever + Cindy",place:"Casa · invierno",skills:["fl_full","fl_straddle","hs_libre"],cindy:true,ex:[
+    "Front lever: FULL 3 x max ← primero, fresco","Front lever: STRADDLE 4 x max","Negativos desde inverted hang 3 x 8 s",
+    "Dips en barra recta con L-sit 3 x 6-8 (inclínate adelante, barra pegada)",
+    "Jalones altos en L-sit 3 x 5 (jala la barra al esternón, no la barbilla)",
+    "Cindy 20 min — 5 / 10 / 15"]},
   6:{name:"Sábado",title:"Libre",place:"",skills:[],ex:[]},
   0:{name:"Domingo",title:"Libre",place:"",skills:[],ex:[]}
 };
@@ -490,8 +501,8 @@ function render(){
   }
 
   if(tab==="records"){
-    const COLOR={hs_libre:"var(--amber)",vsit:"var(--teal)",adv_tuck:"#7FA8E0",fl_straddle:"#E5614A"};
-    const HEX={hs_libre:"#F0B429",vsit:"#4FC3B0",adv_tuck:"#7FA8E0",fl_straddle:"#E5614A"};
+    const COLOR={hs_libre:"var(--amber)",vsit:"var(--teal)",adv_tuck:"#7FA8E0",fl_full:"#D4426E",fl_straddle:"#E5614A"};
+    const HEX={hs_libre:"#F0B429",vsit:"#4FC3B0",adv_tuck:"#7FA8E0",fl_full:"#D4426E",fl_straddle:"#E5614A"};
     h += `<div class="card"><div class="eyebrow">Récords · bloque actual</div>`;
     for(const sk of Object.keys(SKILLS)){
       if(SKILLS[sk].archivado) continue;
